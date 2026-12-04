@@ -1,0 +1,38 @@
+/* This stylesheet was written for the scratch page; it does not use Bootstrap. */
+:root { --ink: #263a36; --forest: #385b4e; --peach: #eaa98d; --cream: #faf6ed; --paper: #fffdf8; --line: #ded8c9; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--cream); font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+a { color: var(--forest); }
+.site-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem max(5vw, calc((100vw - 1120px)/2)); background: var(--ink); color: white; font-family: Arial, sans-serif; }
+.wordmark { color: white; font-size: 1.25rem; font-weight: 700; text-decoration: none; letter-spacing: .03em; }
+.wordmark span { color: var(--peach); }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.site-header nav a { color: #fffdf8; text-decoration: none; font-size: .9rem; }
+.site-header nav a:hover, .site-header nav a:focus { color: var(--peach); }
+.intro-panel { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 3rem; max-width: 1120px; margin: auto; padding: 4.5rem 1.5rem; }
+.intro-copy h1 { max-width: 700px; margin: .4rem 0 1rem; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.04; letter-spacing: -.04em; }
+.intro-copy p:not(.eyebrow) { max-width: 620px; font-size: 1.12rem; }
+.eyebrow { margin: 0; color: #945b47; font: 700 .75rem/1.4 Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.hero-art { display: block; width: 100%; max-height: 380px; }
+.button-link { display: inline-block; margin-top: .7rem; padding: .75rem 1rem; border-radius: 2rem; background: var(--forest); color: white; font: 700 .9rem Arial, sans-serif; text-decoration: none; }
+.button-link:hover, .button-link:focus { background: #263a36; }
+.content-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.2rem; max-width: 1120px; margin: 0 auto; padding: 0 1.5rem 2rem; }
+.content-card { padding: 1.7rem; border: 1px solid var(--line); border-radius: 1.1rem; background: var(--paper); box-shadow: 0 10px 25px #263a360b; }
+.content-card h2, .next-steps h2 { margin: .4rem 0 .8rem; font-size: 1.7rem; line-height: 1.2; }
+.content-card ol { padding-left: 1.25rem; }
+.content-card li { padding: .25rem 0; }
+.content-card ul { margin-top: .3rem; padding-left: 1.4rem; color: #53655d; }
+.video-frame { position: relative; width: 100%; padding-top: 56.25%; overflow: hidden; border-radius: .75rem; background: #e7eee7; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.caption { margin-bottom: 0; color: #5b685f; font: .82rem Arial, sans-serif; }
+.tableau-wrap { width: 100%; min-height: 560px; overflow: hidden; border-radius: .75rem; background: #f1eee6; }
+tableau-viz { display: block; width: 100%; min-height: 560px; }
+.tableau-card { grid-column: 1 / -1; }
+.next-steps { margin: 1rem auto 2rem; padding: 2.5rem 1.5rem; max-width: 1120px; border-radius: 1.2rem; background: #ead7c6; text-align: center; }
+.text-link { display: inline-block; margin-left: 1rem; font: 700 .9rem Arial, sans-serif; }
+.back-top { text-align: center; font: .9rem Arial, sans-serif; }
+footer { margin-top: 2rem; padding: 1.2rem; background: var(--ink); color: white; text-align: center; font: .9rem Arial, sans-serif; }
+footer p { margin: 0; }
+footer a { color: #f4c9ae; }
+@media (max-width: 720px) { .site-header { align-items: flex-start; flex-direction: column; padding: 1rem 1.2rem; } .site-header nav { gap: .8rem; } .intro-panel { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 3rem; } .hero-art { max-width: 460px; margin: auto; } .content-grid { grid-template-columns: 1fr; } .tableau-card { grid-column: auto; } }

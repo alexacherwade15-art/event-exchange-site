@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" role="img" aria-labelledby="title desc">
+  <title id="title">Friends gathered around a table</title><desc id="desc">A warm illustration of three people sharing a meal and conversation.</desc>
+  <rect x="35" y="30" width="570" height="390" rx="38" fill="#f1dfcb"/>
+  <circle cx="157" cy="116" r="48" fill="#eaa98d"/><circle cx="487" cy="115" r="48" fill="#97ad91"/>
+  <path d="M93 330c7-97 40-145 101-145s94 48 101 145v27H93z" fill="#385b4e"/>
+  <path d="M345 330c7-97 40-145 101-145s94 48 101 145v27H345z" fill="#d18162"/>
+  <circle cx="320" cy="155" r="43" fill="#d79c75"/><path d="M261 342c5-87 25-130 59-130s54 43 59 130v23H261z" fill="#718b72"/>
+  <path d="M128 108c10-40 70-48 93-13-17-4-28 4-37 14-16-8-35-6-56 3z" fill="#263a36"/><path d="M456 105c14-39 72-38 92-6-20-6-31 0-43 12-14-9-30-10-49-6z" fill="#263a36"/>
+  <path d="M290 146c10-28 50-37 69-12-15-4-25 2-33 11-11-5-23-5-36 1z" fill="#263a36"/>
+  <rect x="102" y="348" width="438" height="37" rx="18" fill="#c99264"/><path d="M150 380v54m340-54v54" stroke="#8b5948" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="319" cy="335" r="30" fill="#f5eddc"/><circle cx="319" cy="335" r="17" fill="#eaa98d"/>
+  <path d="M217 328c-14-36-5-56 14-66 14 19 16 39 3 61m193 4c14-36 5-56-14-66-14 19-16 39-3 61" fill="none" stroke="#385b4e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M277 73q20-22 40 0m13 0q20-22 40 0" fill="none" stroke="#fffdf8" stroke-width="6" stroke-linecap="round"/>
+</svg>
