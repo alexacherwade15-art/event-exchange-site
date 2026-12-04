@@ -13,26 +13,48 @@
     a { color: var(--forest); }
     .panel { margin-top: 1.5rem; padding: clamp(1.2rem, 4vw, 2.3rem); border: 1px solid #ded8c9; border-radius: 1.2rem; background: var(--paper); box-shadow: 0 18px 50px #263a3612; }
     .eyebrow { color: #945b47; font-size: .75rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    h1 { margin: .3rem 0 .4rem; font-family: Georgia, serif; font-size: clamp(2.2rem, 6vw, 3.7rem); line-height: 1.05; }
+    h1, h2 { font-family: Georgia, serif; }
+    h1 { margin: .3rem 0 .4rem; font-size: clamp(2.2rem, 6vw, 3.7rem); line-height: 1.05; }
     .lead { max-width: 650px; color: #56645c; }
     .fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
     label { display: block; margin-bottom: .4rem; font-weight: 700; }
-    select, input { width: 100%; min-height: 46px; padding: .7rem; border: 1px solid #c7cbbf; border-radius: .6rem; background: white; color: var(--ink); font: inherit; }
+    select, input[type="text"], textarea { width: 100%; min-height: 46px; padding: .7rem; border: 1px solid #c7cbbf; border-radius: .6rem; background: white; color: var(--ink); font: inherit; }
+    textarea { min-height: 76px; resize: vertical; }
     .wide { grid-column: 1/-1; }
     button { margin-top: 1.1rem; padding: .85rem 1.2rem; border: 0; border-radius: 2rem; background: var(--forest); color: white; font: 700 1rem Arial, sans-serif; cursor: pointer; }
     button:hover, button:focus { background: var(--ink); }
-    #result { margin-top: 1.5rem; padding: 1.2rem; border-radius: .9rem; background: #e7eee7; }
-    #result[hidden] { display: none; }
-    #result h2 { margin-top: 0; font-family: Georgia, serif; }
+    .secondary-button { border: 1px solid var(--forest); background: transparent; color: var(--forest); }
+    .secondary-button:hover, .secondary-button:focus { background: #e7eee7; color: var(--ink); }
+    #result, #survey { margin-top: 1.5rem; padding: 1.2rem; border-radius: .9rem; background: #e7eee7; }
+    #result[hidden], #survey[hidden] { display: none; }
+    #result h2, #survey h2 { margin-top: 0; }
     #result ul { padding-left: 1.2rem; }
-    .contribution { margin-top: 1.2rem; padding: 1rem; border-left: 4px solid var(--peach); background: #fff7f0; }
+    .contribution, .privacy-note { margin-top: 1.2rem; padding: 1rem; border-left: 4px solid var(--peach); background: #fff7f0; }
+    .survey-card { margin-top: 1rem; padding: 1.2rem; border: 1px solid #c8d2c6; border-radius: .75rem; background: white; }
+    .scale-options, .interest-options { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin: .5rem 0 .9rem; }
+    .scale-options label, .interest-options label { display: inline-flex; align-items: center; gap: .35rem; margin: 0; font-weight: 400; }
+    .survey-question { margin: 1rem 0; }
+    .survey-question > p { margin: 0 0 .4rem; font-weight: 700; }
+    .privacy-note { color: #41544b; font-size: .92rem; }
+    .print-only { display: none; }
     @media (max-width: 600px) { .fields { grid-template-columns: 1fr; } .wide { grid-column: auto; } .topline { align-items: flex-start; flex-direction: column; } }
+    @media print {
+      body { padding: 0; background: white; color: black; font: 12pt/1.4 Arial, sans-serif; }
+      body * { visibility: hidden !important; }
+      #survey, #survey * { visibility: visible !important; }
+      #survey { display: block !important; position: absolute; inset: 0; margin: 0; padding: 0; border: 0; background: white; }
+      #survey .no-print { display: none !important; }
+      .print-only { display: block; }
+      .survey-card { border: 0; padding: 0; }
+      .survey-question { break-inside: avoid; }
+      input[type="text"], textarea { border: 0; border-bottom: 1px solid #777; border-radius: 0; padding-left: 0; }
+    }
   </style>
 </head>
 <body>
   <main>
     <div class="topline"><a href="scratch.html">← Back to Gather & Grow</a><a href="index.html">Alexa’s portfolio</a></div>
-    <section class="panel">
+    <section class="panel no-print">
       <p class="eyebrow">A tiny planning tool</p>
       <h1>Build an event idea</h1>
       <p class="lead">Choose a gathering type and a few details. The builder will suggest a simple plan you can adjust. I wanted this tool to focus on making guests feel included, not just filling a schedule.</p>
@@ -42,12 +64,14 @@
           <div><label for="groupSize">How many people?</label><select id="groupSize"><option value="small">Under 20</option><option value="medium">20–60</option><option value="large">More than 60</option></select></div>
           <div><label for="budget">Approximate budget</label><select id="budget"><option value="low">Low-cost</option><option value="medium">Moderate</option><option value="flexible">Flexible</option></select></div>
           <div><label for="mood">What should the event feel like?</label><select id="mood"><option value="cozy">Cozy and relaxed</option><option value="energetic">Energetic and social</option><option value="thoughtful">Thoughtful and reflective</option></select></div>
-          <div class="wide"><label for="extra">One personal touch (optional)</label><input id="extra" maxlength="80" placeholder="For example: invite guests to share a favorite song"></div>
+          <div class="wide"><label for="extra">One personal touch (optional)</label><input id="extra" type="text" maxlength="80" placeholder="For example: invite guests to share a favorite song"></div>
         </div>
         <button type="submit">Create my event idea</button>
       </form>
       <section id="result" aria-live="polite" hidden></section>
     </section>
+
+    <section id="survey" class="panel" aria-live="polite" hidden></section>
   </main>
   <script>
     const plans = {
@@ -59,20 +83,56 @@
     const sizeNotes = { small: "For a small group, keep one shared circle or table so everyone can join the conversation.", medium: "For a medium group, use small rotating groups so no one has to speak to a large crowd.", large: "For a larger group, add clear signs and a few hosts who can help guests find their way." };
     const budgetNotes = { low: "Keep costs low with a free campus or community space, simple snacks, and reusable decorations.", medium: "Use the budget for one memorable activity and affordable refreshments; borrow or reuse the rest.", flexible: "Choose one high-impact detail guests will remember, and keep the rest of the plan simple." };
     const moodNotes = { cozy: "Use warm lighting, comfortable seating, and an unhurried pace.", energetic: "Use upbeat music, short activities, and plenty of chances to move around.", thoughtful: "Leave quiet moments for listening, reflection, and deeper conversation." };
-    document.getElementById("plannerForm").addEventListener("submit", function (event) {
+    const form = document.getElementById("plannerForm");
+    const result = document.getElementById("result");
+    const survey = document.getElementById("survey");
+    let currentPlan = plans.exchange;
+
+    form.addEventListener("submit", function (event) {
       event.preventDefault();
       const type = document.getElementById("eventType").value;
       const group = document.getElementById("groupSize").value;
       const budget = document.getElementById("budget").value;
       const mood = document.getElementById("mood").value;
       const extra = document.getElementById("extra").value.trim();
-      const plan = plans[type];
+      currentPlan = plans[type];
       const extraLine = extra ? `<li><strong>Your personal touch:</strong> ${escapeHTML(extra)}</li>` : "";
-      const result = document.getElementById("result");
-      result.innerHTML = `<h2>Your ${plan.title.toLowerCase()} starter plan</h2><ul><li>${plan.start}</li><li>${plan.activity}</li><li>${plan.close}</li><li>${sizeNotes[group]}</li><li>${budgetNotes[budget]}</li><li>${moodNotes[mood]}</li>${extraLine}</ul><div class="contribution"><strong>Make it yours:</strong> Change one suggestion to fit your guests, location, or interests. A good plan starts with the people who will be there.</div>`;
+      result.innerHTML = `<h2>Your ${currentPlan.title.toLowerCase()} starter plan</h2><ul><li>${currentPlan.start}</li><li>${currentPlan.activity}</li><li>${currentPlan.close}</li><li>${sizeNotes[group]}</li><li>${budgetNotes[budget]}</li><li>${moodNotes[mood]}</li>${extraLine}</ul><div class="contribution"><strong>Make it yours:</strong> Change one suggestion to fit your guests, location, or interests. A good plan starts with the people who will be there.</div><button id="makeSurvey" type="button">Create an end-of-event survey</button>`;
       result.hidden = false;
+      survey.hidden = true;
+      document.getElementById("makeSurvey").addEventListener("click", createSurvey);
       result.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+
+    function createSurvey() {
+      survey.innerHTML = `
+        <p class="eyebrow no-print">Learn from your guests</p>
+        <h2 class="no-print">A quick feedback survey</h2>
+        <p class="no-print">Print this anonymous survey and hand it out at the end of your event. Afterward, tally repeated answers to spot what guests enjoyed and what they want next.</p>
+        <div class="survey-card">
+          <div class="print-only"><h1>Event feedback</h1><p>Your answers are anonymous. Thank you for helping us make future events more welcoming and meaningful.</p></div>
+          <p><strong>Event:</strong> ${escapeHTML(currentPlan.title)}</p>
+          <div class="survey-question"><p>1. Overall, how did you enjoy this event?</p><div class="scale-options">${scaleChoices("enjoy", ["Not at all", "A little", "Somewhat", "A lot", "Very much"])}</div></div>
+          <div class="survey-question"><p>2. I felt welcomed and included.</p><div class="scale-options">${scaleChoices("welcome", ["Strongly disagree", "Disagree", "Not sure", "Agree", "Strongly agree"])}</div></div>
+          <div class="survey-question"><p>3. What was your favorite part?</p><textarea aria-label="Favorite part of the event" rows="2"></textarea></div>
+          <div class="survey-question"><p>4. What kinds of events or activities would interest you in the future?</p><div class="interest-options">${interestChoices()}</div></div>
+          <div class="survey-question"><p>5. What is one thing we could improve or add next time?</p><textarea aria-label="Suggestion for next time" rows="2"></textarea></div>
+          <p class="privacy-note no-print">This page does not save or send responses. Print the survey, collect paper answers, then look for common ratings, interests, and suggestions.</p>
+        </div>
+        <button class="no-print" type="button" onclick="window.print()">Print or save survey</button>
+        <button class="secondary-button no-print" type="button" id="closeSurvey">Back to event idea</button>`;
+      survey.hidden = false;
+      document.getElementById("closeSurvey").addEventListener("click", function () { survey.hidden = true; result.scrollIntoView({ behavior: "smooth", block: "center" }); });
+      survey.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function scaleChoices(name, labels) {
+      return labels.map((label, index) => `<label><input type="radio" name="${name}" value="${index + 1}"> ${index + 1} · ${label}</label>`).join("");
+    }
+    function interestChoices() {
+      const interests = ["Culture and travel", "Service", "Arts and music", "Learning", "Social connection", "Sports and recreation", "Entrepreneurship", "Other"];
+      return interests.map((interest, index) => `<label><input type="checkbox" name="interest" value="${index + 1}"> ${interest}</label>`).join("");
+    }
     function escapeHTML(value) { return value.replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character])); }
   </script>
 </body>
